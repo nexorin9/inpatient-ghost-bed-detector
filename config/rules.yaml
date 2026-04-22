@@ -1,0 +1,32 @@
+# 挂床骗保检测规则配置
+# 用于配置各检测规则的阈值和启用/禁用状态
+
+# 规则1：住院天数与结算费用不匹配
+short_stay_high_billing:
+  enabled: true
+  min_stay_days: 3        # 最短住院天数阈值（低于此值视为异常）
+  min_billing_threshold: 5000.0  # 最低计费阈值（高于此值且住院天数短视为异常）
+
+# 规则2：在院但医嘱全在门诊
+inpatient_outpatient_mismatch:
+  enabled: true
+  outpatient_ratio_threshold: 0.8  # 门诊占比阈值（高于此值视为异常）
+
+# 规则3：无实质检查记录
+no_substantial_exams:
+  enabled: true
+  min_stay_days: 3        # 最短住院天数阈值（低于此值的住院不检测）
+  substantial_order_types:  # 实质检查医嘱类型
+    - 检查
+    - 检验
+    - 手术
+
+# 规则4：分解住院
+split_admission:
+  enabled: true
+  split_days_threshold: 7   # 分解住院阈值（出院后再次入院间隔小于此值）
+
+# 全局设置
+global:
+  min_evidence_score: 0     # 全局最小证据评分阈值
+  output_format: "json"    # 输出格式：json, html, cli
